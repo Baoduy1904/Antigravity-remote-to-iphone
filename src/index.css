@@ -1,0 +1,186 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Base resets & Scandinavian aesthetic setup */
+* {
+  border-radius: 0px !important; /* Perfect crisp geometric B&O styling */
+  -webkit-border-radius: 0px !important;
+  -moz-border-radius: 0px !important;
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  transition-duration: 300ms;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: #F5F4F0; /* Soft warm mist / alabaster */
+  color: #1C1C1A; /* Crisp deep charcoal */
+  font-family: var(--font-sans);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom scrollbar matching Scandinavian minimalist paper vibe */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #F5F4F0;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #E5E0D8;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #A69C8E;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Ambient morning glow animation (representing Northern Lights) */
+@keyframes auroraGlow {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.15;
+  }
+  33% {
+    transform: translate(30px, -30px) scale(1.15);
+    opacity: 0.25;
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.95);
+    opacity: 0.2;
+  }
+}
+
+.aurora-bg-1 {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(189,149,94,0.35) 0%, rgba(245,244,240,0) 70%);
+  filter: blur(80px);
+  animation: auroraGlow 15s infinite ease-in-out;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.aurora-bg-2 {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(166,134,92,0.25) 0%, rgba(245,244,240,0) 70%);
+  filter: blur(60px);
+  animation: auroraGlow 12s infinite ease-in-out;
+  animation-delay: -5s;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Input elements glow focus */
+input:focus, textarea:focus, select:focus {
+  border-color: #8C6239 !important; /* Premium Scandinavian Brown Focus */
+  outline: none;
+}
+
+/* Fade In animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 350ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Custom shadow to give a premium physical paper notebook finish */
+.scandi-elevation {
+  box-shadow: 0 4px 20px -2px rgba(28,28,26, 0.05), 0 2px 6px -1px rgba(28,28,26, 0.03);
+}
+
+.scandi-emulator-shadow {
+  box-shadow: 0 25px 80px -15px rgba(28,28,26, 0.12), 0 0px 40px 0px rgba(166,156,142, 0.1);
+}
+
+/* 
+  =========================================
+  SCANDINAVIAN PREMIUM WARM BROWN OVERRIDES
+  =========================================
+  We override the primary sage green [#525E54] classes with elegant 
+  warm Scandinavian brown [#8C6239] and dark hover chocolate [#6B4827].
+*/
+.text-\[\#525E54\] {
+  color: #8C6239 !important;
+}
+.bg-\[\#525E54\] {
+  background-color: #8C6239 !important;
+}
+.border-\[\#525E54\] {
+  border-color: #8C6239 !important;
+}
+.hover\:bg-\[\#525E54\]:hover {
+  background-color: #8C6239 !important;
+}
+.hover\:text-\[\#525E54\]:hover {
+  color: #8C6239 !important;
+}
+.bg-\[\#525E54\]\/10 {
+  background-color: rgba(140, 98, 57, 0.1) !important;
+}
+.bg-\[\#525E54\]\/5 {
+  background-color: rgba(140, 98, 57, 0.05) !important;
+}
+.text-\[\#525E54\]\/10 {
+  color: rgba(140, 98, 57, 0.1) !important;
+}
+.border-\[\#525E54\]\/20 {
+  border-color: rgba(140, 98, 57, 0.2) !important;
+}
+.border-\[\#525E54\]\/25 {
+  border-color: rgba(140, 98, 57, 0.25) !important;
+}
+.hover\:bg-\[\#3D493E\]:hover {
+  background-color: #6B4827 !important;
+}
+.bg-\[\#3D493E\] {
+  background-color: #6B4827 !important;
+}
+.text-\[\#334D37\] {
+  color: #5C3E21 !important;
+}
+.selection\:bg-\[\#525E54\]\/10::selection {
+  background-color: rgba(140, 98, 57, 0.1) !important;
+}
+.hover\:text-\[\#525E54\]:hover {
+  color: #8C6239 !important;
+}
+.focus\:border-\[\#525E54\]:focus {
+  border-color: #8C6239 !important;
+}
+.text-\[\#A6A29A\] {
+  color: #A69C8E !important;
+}
+.hover\:text-\[\#525E54\]:hover {
+  color: #8C6239 !important;
+}
+

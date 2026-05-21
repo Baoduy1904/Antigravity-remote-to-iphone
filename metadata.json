@@ -1,0 +1,8 @@
+{
+  "name": "Antigravity for iPhone",
+  "description": "Thương hiệu PWA khách hàng cực kỳ sang trọng kết nối tới máy chủ Antigravity PC nội bộ",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
